@@ -1,0 +1,13 @@
+{
+  "name": "matt-findley-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:hooks": "bash tests/hooks/hooks.test.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_about": "The single source of truth for career numbers on the page. tests/facts.test.mjs checks every 'must' string appears in site/index.html (tags stripped) and no 'never' string does. Change a figure here first, in the same PR, and only when the Jira issue says so. Move retired wording into 'never'.",
+  "must": {
+    "team": "50+ team",
+    "turnover": "€20m weekly turnover",
+    "actives": "30k weekly actives",
+    "sports_and_racing": "Proprietary sports and racing platform",
+    "margin": "football margin by 2%",
+    "velocity": "+80%",
+    "engineers": "Managed a team of 12 engineers",
+    "tabcorp_team": "16-person team",
+    "tabcorp_turnover": "$750m",
+    "feeds": "seven new data and pricing feeds",
+    "commits": "149"
+  },
+  "never": [
+    "1.1%",
+    "Unibet UK",
+    "UNIBET UK",
+    "50+ people",
+    "Tournament mode",
+    "Muppardo",
+    "Sportsbook Engineering"
+  ]
+}

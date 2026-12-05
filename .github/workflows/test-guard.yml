@@ -1,0 +1,41 @@
+# Existing tests don't change without Matt's sign-off.
+#
+# Fails if a pull request changes, removes, renames or deletes an existing
+# test, unless Matt signs off by adding the `test-edit-approved` label.
+# Agents never add or remove it (CLAUDE.md; .claude/hooks/guard-bash.sh).
+# The sign-off counts only on the run that adding the label starts; a later
+# push needs Matt to remove and re-add it.
+name: test-guard
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test-guard:
+    name: test-guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Existing tests unchanged, or approved
+        env:
+          TEST_EDIT_APPROVED: ${{ github.event.action == 'labeled' && github.event.label.name == 'test-edit-approved' }}
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/check-test-edits.mjs "origin/$BASE_REF"

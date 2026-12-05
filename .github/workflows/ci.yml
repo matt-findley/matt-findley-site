@@ -1,0 +1,41 @@
+# The gate every pull request to main goes through (MFSITE-1).
+# One job, named `ci`, so branch protection can require it by that name.
+# The workflow reads no secrets.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Hook tests
+        run: bash tests/hooks/hooks.test.sh
+
+      - name: Facts, privacy, media and page checks
+        run: npm test

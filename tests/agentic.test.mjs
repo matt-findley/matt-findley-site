@@ -26,7 +26,7 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
     const { page, errors } = await open(w, h);
     const tab = page.locator("nav a.agw-tab");
     assert.ok(await tab.isVisible(), "tab hidden");
-    assert.match(await tab.innerText(), w <= 600 ? /Agentic/ : /Agentic workflow/);
+    assert.match(await tab.innerText(), w <= 600 ? /^\s*Agentic\s*$/ : /Agentic workflow/);
     await tab.click();
     await page.waitForFunction(() => { const r = document.querySelector("#agentic").getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }, null, { timeout: 5000 });
     assert.deepEqual(errors, []);
@@ -87,3 +87,26 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
     await page.close();
   });
 }
+
+test("motion on: the diagram runs on screen, and the Motion switch pauses it", async () => {
+  const { page } = await open(1440, 900);
+  await page.locator("#agwflow").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  assert.deepEqual(await page.$$eval(".agw-svg", (vs) => vs.map((v) => v.animationsPaused())), [false, false]);
+  await page.evaluate(() => document.querySelector("#motion").click());
+  assert.deepEqual(await page.$$eval(".agw-svg", (vs) => vs.map((v) => v.animationsPaused())), [true, true]);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => document.querySelector("#motion").click());
+  await page.waitForTimeout(400);
+  assert.deepEqual(await page.$$eval(".agw-svg", (vs) => vs.map((v) => v.animationsPaused())), [true, true], "paused while off screen");
+  await page.close();
+});
+
+test("a flipped card hides its Today text from screen readers", async () => {
+  const { page } = await open(1440, 900, { reducedMotion: "reduce" });
+  const card = page.locator(".agw-sw").first();
+  await card.click();
+  assert.equal(await card.locator(".agw-b").getAttribute("aria-hidden"), "true");
+  assert.equal(await card.locator(".agw-a").getAttribute("aria-hidden"), "false");
+  await page.close();
+});

@@ -218,6 +218,82 @@ nav a.l:hover{color:var(--ink)}
 .case:nth-child(even) .duel{order:2}
 @media(max-width:860px){.case:nth-child(even) .duel{order:0}}
 
+/* agentic workflow (MFSITE-10): its own view at #agentic, outside the main flow */
+[hidden]{display:none!important}
+.agw-view{min-height:100vh;padding-top:clamp(36px,6vw,72px)}
+.agw-back{display:inline-flex;align-items:center;gap:6px;margin-bottom:clamp(24px,4vw,40px);font-weight:600;font-size:14px;text-decoration:none;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:8px 14px}
+.agw-back:hover{color:var(--ink);border-color:var(--g2)}
+nav a.agw-tab[aria-current=page]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--g2)}
+nav a.agw-tab{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:700;font-size:14px;padding:8px 14px 8px 12px;border-radius:99px;background:var(--grad);box-shadow:0 8px 24px -10px #ff2d6fcc;white-space:nowrap}
+.agw-dot{width:8px;height:8px;border-radius:50%;background:#fff}
+.moving .agw-dot{animation:agwping 1.8s infinite}
+@keyframes agwping{0%{box-shadow:0 0 0 0 #fffa}70%,100%{box-shadow:0 0 0 8px #fff0}}
+nav a.agw-tab sup{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;background:#0003;border-radius:99px;padding:2px 6px}
+.agw-short{display:none}
+@media(max-width:600px){.agw-full{display:none}.agw-short{display:inline}nav .wrap{gap:10px}nav a.agw-tab{padding:7px 11px 7px 10px;font-size:13px}nav a.agw-tab sup{display:none}}
+.agw-kick{font:700 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--hot);margin-bottom:14px}
+#agentic h2{margin-bottom:0}
+.agw-strike{position:relative;color:var(--soft)}
+.agw-strike::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:.09em;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1) .3s}
+.in .agw-strike::after,.still .agw-strike::after{transform:scaleX(1)}
+.agw-lede{max-width:62ch;font-size:clamp(17px,1.6vw,19px);color:var(--soft);margin:22px 0 0}
+.agw-lede b{color:var(--ink)}
+.agw-shift{margin-top:clamp(32px,5vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.agw-sw{display:block;width:100%;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:20px 22px 22px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:border-color .3s,transform .3s,box-shadow .3s}
+.agw-sw:hover{border-color:#ff9a1f66;transform:translateY(-2px)}
+.agw-q{display:flex;justify-content:space-between;gap:8px;font:700 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.agw-q i{font-style:normal;padding:4px 8px;border-radius:99px;border:1px solid var(--line);letter-spacing:.08em}
+.agw-sw[aria-pressed=true] .agw-q i{background:var(--grad);color:#fff;border-color:transparent}
+.agw-h{display:block;font:900 clamp(24px,2.4vw,30px)/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin:12px 0 10px}
+.agw-tx{display:grid}
+.agw-tx>span{grid-area:1/1;color:var(--soft);transition:opacity .35s,transform .35s}
+.agw-tx .agw-a{opacity:0;transform:translateY(6px);color:var(--ink)}
+.agw-sw[aria-pressed=true] .agw-b{opacity:0;transform:translateY(-6px)}
+.agw-sw[aria-pressed=true] .agw-a{opacity:1;transform:none}
+.agw-sw[aria-pressed=true]{border-color:#ff2d6f88;box-shadow:0 20px 50px -30px #ff2d6f99}
+.still .agw-tx>span,.still .agw-sw{transition:none}
+.agw-hint{margin:10px 0 0;font-size:12.5px;color:var(--soft)}
+.agw-box{margin-top:clamp(40px,6vw,72px);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,34px);background:radial-gradient(80% 90% at 100% 0%,#ff2d6f1c,transparent 60%),var(--card)}
+.agw-box h3{font-size:clamp(26px,3vw,38px);margin:0 0 6px}
+.agw-box>p{margin:0 0 18px;color:var(--soft);max-width:760px}
+.agw-svg{display:block;width:100%;height:auto;overflow:visible;font-family:Inter,system-ui,sans-serif}
+.agw-tall{display:none;max-width:420px;margin:0 auto}
+@media(max-width:760px){.agw-wide{display:none}.agw-tall{display:block}}
+.agw-e{fill:none;stroke:color-mix(in srgb,var(--soft) 60%,transparent);stroke-width:1.6}
+.agw-e.agw-lp{stroke:var(--g2);stroke-dasharray:5 5;opacity:.85}
+.agw-t{font-size:13px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.agw-s{font-size:10.5px;fill:var(--soft);text-anchor:middle}
+.agw-g{font-size:15px;font-weight:800;text-anchor:middle}
+.agw-lt{font-size:11px;font-weight:600;fill:var(--hot);text-anchor:middle}
+.agw-ph path{fill:none;stroke:var(--line);stroke-width:1.4}
+.agw-ph text{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;fill:var(--soft)}
+.agw-ph .agw-pn{fill:var(--hot);font-weight:800}
+.agw-tok{fill:var(--g1);filter:drop-shadow(0 0 6px #ff9a1f)}
+.agw-tok.agw-tl{fill:var(--g2);filter:drop-shadow(0 0 6px #ff2d6f)}
+.still .agw-tok{display:none}
+.agw-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:12px;color:var(--soft)}
+.agw-legend span{display:inline-flex;align-items:center}
+.agw-legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:7px;border:1.5px solid}
+.agw-legend .agw-me{border-color:var(--g1)}.agw-legend .agw-ag{border-color:var(--g2)}.agw-legend .agw-au{border-color:var(--soft);border-style:dashed}
+.agw-legend .agw-lp{border:0;border-top:2px dashed var(--g2);border-radius:0;height:0;width:16px}
+.agw-legend .agw-gtk{width:11px;height:11px;transform:rotate(45deg) scale(.8);border-color:var(--g1);border-radius:2px}
+.agw-proof{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;align-items:center}
+.agw-proof a{font:600 13px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:9px 15px;background:var(--bg)}
+.agw-proof a:hover{border-color:var(--g2)}
+.agw-proof span{font-size:12.5px;color:var(--soft)}
+.agw-plan{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.agw-plan h3{font-size:clamp(30px,3.4vw,46px);line-height:.95}
+.agw-plan h3+p{color:var(--soft);margin:12px 0 0}
+.agw-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.agw-day{border-top:3px solid var(--line);padding-top:14px;transition:border-color .5s}
+.in .agw-day:nth-child(1){border-top-color:var(--g1)}.in .agw-day:nth-child(2){border-top-color:#ff6447}.in .agw-day:nth-child(3){border-top-color:var(--g2)}
+.agw-day small{font:700 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.agw-day b{display:block;font:900 22px/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin:8px 0}
+.agw-day p{margin:0;font-size:14.5px;color:var(--soft)}
+.agw-close{margin:clamp(36px,5vw,60px) 0 0;font:900 clamp(26px,3.4vw,44px)/1.02 "Big Shoulders Display",sans-serif;text-transform:uppercase;max-width:900px}
+@media(max-width:900px){.agw-plan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.agw-shift,.agw-days{grid-template-columns:minmax(0,1fr)}}
+
 /* reel */
 .reel{margin-top:clamp(24px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,2.5vw,28px)}
 .reel .rh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
@@ -495,6 +571,7 @@ h2{font-size:clamp(44px,5.2vw,74px);margin:0}
     <a class="mark" href="#top"><img src="avatar2.jpg" alt=""><span>Findley</span></a>
     <a class="l" href="#career">Career</a>
     <a class="l" href="#work">Work</a>
+    <a class="agw-tab" href="#agentic"><span class="agw-dot" aria-hidden="true"></span><span class="agw-full">Agentic workflow</span><span class="agw-short">Agentic</span><sup>New</sup></a>
     <a class="l" href="#personal">Side project</a>
     <a class="l" href="#builder">Contact</a>
     <button class="tog" id="motion" aria-pressed="true" type="button">Motion on</button>
@@ -691,6 +768,41 @@ h2{font-size:clamp(44px,5.2vw,74px);margin:0}
     </div>
   </div>
 </section>
+<section class="band agw-view" id="agentic" hidden aria-label="Agentic workflow">
+  <div class="wrap">
+    <a class="agw-back" href="#top">← Back to the main site</a>
+    <div class="agw-kick rv">What I'd bring to your leadership team</div>
+    <h2 class="rv">Forget the <span class="agw-strike">title</span>.<br><span class="gt">Here's what changes.</span></h2>
+    <p class="agw-lede rv">I've spent twenty-plus years building sportsbooks, from the trading desk to running the product team. I've built my own delivery loop where <b>AI agents do the legwork and people make the calls</b>, run it end to end on my own products, and I'm now bringing agentic workflows into my day job. That's the value I'd bring: the speed of agentic tools, aimed by someone who knows margin, risk and regulation from the inside.</p>
+    <div class="agw-shift rv" id="agwshift">
+      <button class="agw-sw" type="button" aria-pressed="false"><span class="agw-q">Ideas<i>Today</i></span><span class="agw-h">From slide to working prototype</span><span class="agw-tx"><span class="agw-b">A promising idea waits a quarter for a business case and a slot on the roadmap.</span><span class="agw-a" aria-hidden="true">Agents build a working prototype in days. The leadership team decides on something they can tap, not a slide.</span></span></button>
+      <button class="agw-sw" type="button" aria-pressed="false"><span class="agw-q">Delivery<i>Today</i></span><span class="agw-h">Faster, with more control</span><span class="agw-tx"><span class="agw-b">Speed and control pull against each other, especially in a regulated market.</span><span class="agw-a" aria-hidden="true">Every change is traced from ticket to plan to tests, then checked by independent reviewers before a human signs it off. You get faster and safer at the same time.</span></span></button>
+      <button class="agw-sw" type="button" aria-pressed="false"><span class="agw-q">Decisions<i>Today</i></span><span class="agw-h">Answers while they still matter</span><span class="agw-tx"><span class="agw-b">Questions about trading, product and customers queue up behind analysts and reports.</span><span class="agw-a" aria-hidden="true">Agents pull the data and do the first cut, so leaders get answers in hours and spend their time on the judgement call.</span></span></button>
+      <button class="agw-sw" type="button" aria-pressed="false"><span class="agw-q">People<i>Today</i></span><span class="agw-h">A team that compounds</span><span class="agw-tx"><span class="agw-b">AI is a pilot in a corner, or a tool a few people use their own way.</span><span class="agw-a" aria-hidden="true">I coach POs, designers and leads to run their own agent loops, with shared guardrails, so the whole team gets faster, not just one person.</span></span></button>
+    </div>
+    <p class="agw-hint">Tap a card to see the shift.</p>
+    <div class="agw-box rv">
+      <h3>Agentic workflow, applied</h3>
+      <p>AI agents write, test and check the work. I own the problem, the plan and the final call. Follow one change from idea to live.</p>
+      <div class="agw-flow" id="agwflow" role="img" aria-label="Agentic workflow in four phases. Define: I write the issue, an agent drafts the plan, I approve it. Build: an agent writes the code and tests, and CI and guardrails run on every push. Verify: three independent agents check it in parallel, QA, code review, and content and privacy; any blocker goes back to the build agent to fix and re-check. Ship: I review the preview and merge, and it deploys automatically.">
+        <svg class="agw-svg agw-wide" viewBox="0 22 1120 340" aria-hidden="true"><defs><marker id="agw-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--soft)"/></marker><marker id="agw-ahl" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--g2)"/></marker></defs><path class="agw-e" d="M120,215 L137,215" marker-end="url(#agw-ah)"/><path class="agw-e" d="M240,215 L271,215" marker-end="url(#agw-ah)"/><path class="agw-e" d="M326,215 L362,215" marker-end="url(#agw-ah)"/><path class="agw-e" d="M465,215 L477,215" marker-end="url(#agw-ah)"/><path class="agw-e" d="M580,215 C605,215 585,125 612,125" marker-end="url(#agw-ah)"/><path class="agw-e" d="M715,125 C745,125 735,215 761,215" marker-end="url(#agw-ah)"/><path class="agw-e" d="M580,215 C605,215 585,215 612,215" marker-end="url(#agw-ah)"/><path class="agw-e" d="M715,215 C745,215 735,215 761,215" marker-end="url(#agw-ah)"/><path class="agw-e" d="M580,215 C605,215 585,305 612,305" marker-end="url(#agw-ah)"/><path class="agw-e" d="M715,305 C745,305 735,215 761,215" marker-end="url(#agw-ah)"/><path class="agw-e" d="M816,215 L876,215" marker-end="url(#agw-ah)"/><path class="agw-e" d="M931,215 L982,215" marker-end="url(#agw-ah)"/><path class="agw-e agw-lp" d="M790,241 C790,365 415,365 415,247" marker-end="url(#agw-ahl)"/><text x="602.5" y="348" class="agw-lt">Blocker? Fix and re-check</text><g class="agw-ph"><path d="M20,58 L20,48 L345,48 L345,58" /><text x="22" y="40"><tspan class="agw-pn">1</tspan> Define</text></g><g class="agw-ph"><path d="M365,58 L365,48 L580,48 L580,58" /><text x="367" y="40"><tspan class="agw-pn">2</tspan> Build</text></g><g class="agw-ph"><path d="M600,58 L600,48 L835,48 L835,58" /><text x="602" y="40"><tspan class="agw-pn">3</tspan> Verify</text></g><g class="agw-ph"><path d="M855,58 L855,48 L1100,48 L1100,58" /><text x="857" y="40"><tspan class="agw-pn">4</tspan> Ship</text></g><g class="agw-n agw-me "><rect x="14.0" y="186.0" width="112" height="58" rx="12" style="fill:var(--bg);stroke:var(--g1)" stroke-width="1.6"/><text x="70" y="212" class="agw-t">Issue</text><text x="70" y="229" class="agw-s">Acceptance criteria</text></g><g class="agw-n agw-ag "><rect x="140.0" y="186.0" width="100" height="58" rx="12" style="fill:var(--bg);stroke:var(--g2)" stroke-width="1.6"/><text x="190" y="212" class="agw-t">Plan</text><text x="190" y="229" class="agw-s">Agent drafts it</text></g><g class="agw-n agw-me gate"><path d="M300,189 L326,215 L300,241 L274,215 Z" style="fill:var(--bg);stroke:var(--g1)" stroke-width="2"/><text x="300" y="219" class="agw-g" style="fill:var(--g1)">✓</text><text x="300" y="257" class="agw-t">Approve</text><text x="300" y="272" class="agw-s">My call</text></g><g class="agw-n agw-ag "><rect x="365.0" y="186.0" width="100" height="58" rx="12" style="fill:var(--bg);stroke:var(--g2)" stroke-width="1.6"/><text x="415" y="212" class="agw-t">Build</text><text x="415" y="229" class="agw-s">Code + tests</text></g><g class="agw-n agw-au "><rect x="478.0" y="186.0" width="104" height="58" rx="12" style="fill:var(--bg);stroke:var(--soft)" stroke-dasharray="5 4" stroke-width="1.6"/><text x="530" y="212" class="agw-t">CI + guardrails</text><text x="530" y="229" class="agw-s">Every push</text></g><g class="agw-n agw-ag chk"><rect x="615.0" y="96.0" width="100" height="58" rx="12" style="fill:var(--bg);stroke:var(--g2)" stroke-width="1.6"/><text x="665" y="122" class="agw-t">QA</text><text x="665" y="139" class="agw-s">Tries to break it</text></g><g class="agw-n agw-ag chk"><rect x="615.0" y="186.0" width="100" height="58" rx="12" style="fill:var(--bg);stroke:var(--g2)" stroke-width="1.6"/><text x="665" y="212" class="agw-t">Code review</text><text x="665" y="229" class="agw-s">Bugs &amp; logic</text></g><g class="agw-n agw-ag chk"><rect x="615.0" y="276.0" width="100" height="58" rx="12" style="fill:var(--bg);stroke:var(--g2)" stroke-width="1.6"/><text x="665" y="302" class="agw-t">Content</text><text x="665" y="319" class="agw-s">Privacy &amp; words</text></g><g class="agw-n agw-ag gate"><path d="M790,189 L816,215 L790,241 L764,215 Z" style="fill:var(--bg);stroke:var(--g2)" stroke-width="2"/><text x="790" y="219" class="agw-g" style="fill:var(--g2)">?</text><text x="790" y="257" class="agw-t">All clear?</text><text x="790" y="272" class="agw-s">No blockers</text></g><g class="agw-n agw-me gate"><path d="M905,189 L931,215 L905,241 L879,215 Z" style="fill:var(--bg);stroke:var(--g1)" stroke-width="2"/><text x="905" y="219" class="agw-g" style="fill:var(--g1)">✓</text><text x="905" y="257" class="agw-t">Review &amp; merge</text><text x="905" y="272" class="agw-s">My call</text></g><g class="agw-n agw-au "><rect x="985.0" y="186.0" width="100" height="58" rx="12" style="fill:var(--bg);stroke:var(--soft)" stroke-dasharray="5 4" stroke-width="1.6"/><text x="1035" y="212" class="agw-t">Live</text><text x="1035" y="229" class="agw-s">Auto-deploy</text></g><circle r="5.5" class="agw-tok"><animateMotion dur="7s" repeatCount="indefinite" path="M70,215 L580,215 C605,215 585,125 612,125 L715,125 C745,125 735,215 790,215 L1035,215" keyPoints="0;1;1" keyTimes="0;.86;1" calcMode="linear"/></circle><circle r="5.5" class="agw-tok"><animateMotion dur="7s" repeatCount="indefinite" path="M70,215 L580,215 C605,215 585,215 612,215 L715,215 C745,215 735,215 790,215 L1035,215" keyPoints="0;1;1" keyTimes="0;.86;1" calcMode="linear"/></circle><circle r="5.5" class="agw-tok"><animateMotion dur="7s" repeatCount="indefinite" path="M70,215 L580,215 C605,215 585,305 612,305 L715,305 C745,305 735,215 790,215 L1035,215" keyPoints="0;1;1" keyTimes="0;.86;1" calcMode="linear"/></circle><circle r="4.5" class="agw-tok agw-tl" visibility="hidden"><set attributeName="visibility" to="visible" begin="3.4s" fill="freeze"/><animateMotion dur="7s" begin="3.4s" repeatCount="indefinite" path="M790,241 C790,365 415,365 415,247" keyPoints="0;1;1" keyTimes="0;.22;1" calcMode="linear"/></circle></svg>
+        <svg class="agw-svg agw-tall" viewBox="0 0 360 1010" aria-hidden="true"><defs><marker id="agw-ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--soft)"/></marker><marker id="agw-ahl2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--g2)"/></marker></defs><path class="agw-e" d="M180,99 L180,128" marker-end="url(#agw-ah2)"/><path class="agw-e" d="M180,189 L180,226" marker-end="url(#agw-ah2)"/><path class="agw-e" d="M180,281 L180,328" marker-end="url(#agw-ah2)"/><path class="agw-e" d="M180,389 L180,423" marker-end="url(#agw-ah2)"/><path class="agw-e" d="M180,484 C180,510 64,515 64,543" marker-end="url(#agw-ah2)"/><path class="agw-e" d="M64,604 C64,635 180,635 180,661" marker-end="url(#agw-ah2)"/><path class="agw-e" d="M180,484 C180,510 180,515 180,543" marker-end="url(#agw-ah2)"/><path class="agw-e" d="M180,604 C180,635 180,635 180,661" marker-end="url(#agw-ah2)"/><path class="agw-e" d="M180,484 C180,510 296,515 296,543" marker-end="url(#agw-ah2)"/><path class="agw-e" d="M296,604 C296,635 180,635 180,661" marker-end="url(#agw-ah2)"/><path class="agw-e" d="M180,716 L180,771" marker-end="url(#agw-ah2)"/><path class="agw-e" d="M180,826 L180,888" marker-end="url(#agw-ah2)"/><path class="agw-e agw-lp" d="M206,690 C354,690 354,360 233,360" marker-end="url(#agw-ahl2)"/><text x="356" y="525.0" class="agw-lt" transform="rotate(90 356 525.0)">Blocker? Fix and re-check</text><g class="agw-ph"><path d="M24,40 L14,40 L14,290 L24,290"/><text x="8" y="165.0" transform="rotate(-90 8 165.0)" style="text-anchor:middle"><tspan class="agw-pn">1</tspan> Define</text></g><g class="agw-ph"><path d="M24,330 L14,330 L14,485 L24,485"/><text x="8" y="407.5" transform="rotate(-90 8 407.5)" style="text-anchor:middle"><tspan class="agw-pn">2</tspan> Build</text></g><g class="agw-ph"><path d="M24,515 L14,515 L14,725 L24,725"/><text x="8" y="620.0" transform="rotate(-90 8 620.0)" style="text-anchor:middle"><tspan class="agw-pn">3</tspan> Verify</text></g><g class="agw-ph"><path d="M24,765 L14,765 L14,955 L24,955"/><text x="8" y="860.0" transform="rotate(-90 8 860.0)" style="text-anchor:middle"><tspan class="agw-pn">4</tspan> Ship</text></g><g class="agw-n agw-me "><rect x="105.0" y="41.0" width="150" height="58" rx="12" style="fill:var(--bg);stroke:var(--g1)" stroke-width="1.6"/><text x="180" y="67" class="agw-t">Issue</text><text x="180" y="84" class="agw-s">Acceptance criteria</text></g><g class="agw-n agw-ag "><rect x="105.0" y="131.0" width="150" height="58" rx="12" style="fill:var(--bg);stroke:var(--g2)" stroke-width="1.6"/><text x="180" y="157" class="agw-t">Plan</text><text x="180" y="174" class="agw-s">Agent drafts it</text></g><g class="agw-n agw-me gate"><path d="M180,229 L206,255 L180,281 L154,255 Z" style="fill:var(--bg);stroke:var(--g1)" stroke-width="2"/><text x="180" y="259" class="agw-g" style="fill:var(--g1)">✓</text><text x="144" y="253" class="agw-t" style="text-anchor:end">Approve</text><text x="144" y="269" class="agw-s" style="text-anchor:end">My call</text></g><g class="agw-n agw-ag "><rect x="105.0" y="331.0" width="150" height="58" rx="12" style="fill:var(--bg);stroke:var(--g2)" stroke-width="1.6"/><text x="180" y="357" class="agw-t">Build</text><text x="180" y="374" class="agw-s">Code + tests</text></g><g class="agw-n agw-au "><rect x="105.0" y="426.0" width="150" height="58" rx="12" style="fill:var(--bg);stroke:var(--soft)" stroke-dasharray="5 4" stroke-width="1.6"/><text x="180" y="452" class="agw-t">CI + guardrails</text><text x="180" y="469" class="agw-s">Every push</text></g><g class="agw-n agw-ag chk"><rect x="12.0" y="544.0" width="104" height="62" rx="12" style="fill:var(--bg);stroke:var(--g2)" stroke-width="1.6"/><text x="64" y="572" class="agw-t">QA</text><text x="64" y="589" class="agw-s">Tries to break it</text></g><g class="agw-n agw-ag chk"><rect x="128.0" y="544.0" width="104" height="62" rx="12" style="fill:var(--bg);stroke:var(--g2)" stroke-width="1.6"/><text x="180" y="572" class="agw-t">Code</text><text x="180" y="589" class="agw-s">Bugs &amp; logic</text></g><g class="agw-n agw-ag chk"><rect x="244.0" y="544.0" width="104" height="62" rx="12" style="fill:var(--bg);stroke:var(--g2)" stroke-width="1.6"/><text x="296" y="572" class="agw-t">Content</text><text x="296" y="589" class="agw-s">Privacy, words</text></g><g class="agw-n agw-ag gate"><path d="M180,664 L206,690 L180,716 L154,690 Z" style="fill:var(--bg);stroke:var(--g2)" stroke-width="2"/><text x="180" y="694" class="agw-g" style="fill:var(--g2)">?</text><text x="144" y="688" class="agw-t" style="text-anchor:end">All clear?</text><text x="144" y="704" class="agw-s" style="text-anchor:end">No blockers</text></g><g class="agw-n agw-me gate"><path d="M180,774 L206,800 L180,826 L154,800 Z" style="fill:var(--bg);stroke:var(--g1)" stroke-width="2"/><text x="180" y="804" class="agw-g" style="fill:var(--g1)">✓</text><text x="144" y="798" class="agw-t" style="text-anchor:end">Review &amp; merge</text><text x="144" y="814" class="agw-s" style="text-anchor:end">My call</text></g><g class="agw-n agw-au "><rect x="105.0" y="891.0" width="150" height="58" rx="12" style="fill:var(--bg);stroke:var(--soft)" stroke-dasharray="5 4" stroke-width="1.6"/><text x="180" y="917" class="agw-t">Live</text><text x="180" y="934" class="agw-s">Auto-deploy</text></g><circle r="5.5" class="agw-tok"><animateMotion dur="7s" repeatCount="indefinite" path="M180,70 L180,484 C180,510 64,515 64,543 L64,604 C64,635 180,635 180,690 L180,920" keyPoints="0;1;1" keyTimes="0;.86;1" calcMode="linear"/></circle><circle r="5.5" class="agw-tok"><animateMotion dur="7s" repeatCount="indefinite" path="M180,70 L180,484 C180,510 180,515 180,543 L180,604 C180,635 180,635 180,690 L180,920" keyPoints="0;1;1" keyTimes="0;.86;1" calcMode="linear"/></circle><circle r="5.5" class="agw-tok"><animateMotion dur="7s" repeatCount="indefinite" path="M180,70 L180,484 C180,510 296,515 296,543 L296,604 C296,635 180,635 180,690 L180,920" keyPoints="0;1;1" keyTimes="0;.86;1" calcMode="linear"/></circle><circle r="4.5" class="agw-tok agw-tl" visibility="hidden"><set attributeName="visibility" to="visible" begin="3.4s" fill="freeze"/><animateMotion dur="7s" begin="3.4s" repeatCount="indefinite" path="M206,690 C354,690 354,360 233,360" keyPoints="0;1;1" keyTimes="0;.22;1" calcMode="linear"/></circle></svg>
+      </div>
+      <div class="agw-legend" aria-hidden="true"><span><i class="agw-me"></i>Me</span><span><i class="agw-gtk"></i>Decision point</span><span><i class="agw-ag"></i>AI agent</span><span><i class="agw-au"></i>Automation</span><span><i class="agw-lp"></i>Fix and re-check until it passes</span></div>
+      <p class="agw-proof"><a href="https://github.com/matt-findley/matt-findley-site" rel="noopener">See the loop in action on GitHub</a><span>Every change, every check, in public.</span></p>
+    </div>
+    <div class="agw-plan rv">
+      <div><h3>My first 90 days</h3><p>How I'd bring this into a leadership team without breaking what already works.</p></div>
+      <div class="agw-days">
+        <div class="agw-day"><small>Days 1–30</small><b>Find the drag</b><p>Learn the business, the roadmap and the people. Map where time and money leak between idea and customer.</p></div>
+        <div class="agw-day"><small>Days 31–60</small><b>Prove it on one loop</b><p>Pick one painful workflow. Run it with agents and guardrails, and measure the before and after.</p></div>
+        <div class="agw-day"><small>Days 61–90</small><b>Make it how we work</b><p>Scale what worked. Train the leads, set the guardrails and report the results to the leadership team.</p></div>
+      </div>
+    </div>
+    <p class="agw-close rv">Titles describe the seat. <span class="gt">I'd rather change what happens around the table.</span></p>
+  </div>
+</section>
+
 <canvas id="confetti" aria-hidden="true"></canvas>
 <button class="minislip" id="mini" type="button"><span id="mtxt">Your bet slip</span><b id="mtot">-</b></button>
 
@@ -1050,6 +1162,45 @@ mini.addEventListener('click', () => $('#slip').scrollIntoView({behavior: motion
   mBtn.addEventListener('click', () => { if (!motion) pause(); else if (seen && !held) play(); });
   new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen && motion && !held) play(); else if (!seen) pause(); }, {threshold: .35}).observe(duel);
   paint();
+}
+
+/* agentic workflow view: #agentic shows it on its own; any other link brings the main site back */
+{
+  const view = $('#agentic'), tab = $('nav a.agw-tab');
+  const main = [...document.querySelectorAll('body > header.hero, body > section.band:not(#agentic), #mini')];
+  const route = () => {
+    const on = location.hash === '#agentic';
+    view.hidden = !on;
+    main.forEach(el => { el.hidden = on; });
+    root.classList.toggle('agw-on', on);
+    if (on) { tab.setAttribute('aria-current', 'page'); window.scrollTo({top: 0, behavior: 'instant'}); }
+    else {
+      tab.removeAttribute('aria-current');
+      const t = location.hash && document.getElementById(location.hash.slice(1));
+      if (t && t !== view) requestAnimationFrame(() => t.scrollIntoView());
+    }
+  };
+  addEventListener('hashchange', route);
+  route();
+}
+
+/* agentic workflow (MFSITE-10): cards flip on tap, and once by themselves with motion on; diagram pauses when still or off screen */
+{
+  const cards = [...document.querySelectorAll('.agw-sw')];
+  const flip = (b, on) => { b.setAttribute('aria-pressed', on); b.querySelector('.agw-q i').textContent = on ? 'With me' : 'Today'; b.querySelector('.agw-b').setAttribute('aria-hidden', on); b.querySelector('.agw-a').setAttribute('aria-hidden', !on); };
+  cards.forEach(b => b.addEventListener('click', () => flip(b, b.getAttribute('aria-pressed') !== 'true')));
+  let demo = false;
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting || demo || !motion) return;
+    demo = true; o.disconnect();
+    cards.forEach((b, i) => setTimeout(() => { if (motion && b.getAttribute('aria-pressed') !== 'true') flip(b, true); }, 900 + i * 700));
+  }, {threshold: .5}).observe($('#agwshift'));
+  const svgs = [...document.querySelectorAll('.agw-svg')];
+  let fvis = false;
+  const sync = () => svgs.forEach(v => (fvis && motion) ? v.unpauseAnimations() : v.pauseAnimations());
+  sync();
+  new IntersectionObserver(es => { fvis = es[0].isIntersecting; sync(); }, {threshold: .2}).observe($('#agwflow'));
+  mBtn.addEventListener('click', sync);
 }
 
 /* scroll */

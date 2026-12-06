@@ -206,14 +206,17 @@ nav a.l:hover{color:var(--ink)}
 @keyframes duelin{from{opacity:0;transform:translateY(8px)}}
 .duel .vs{align-self:center;margin-top:30px;width:clamp(34px,4.4vw,52px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font:900 clamp(14px,1.8vw,20px)/1 "Big Shoulders Display",sans-serif;box-shadow:0 10px 30px -8px #ff2d6f99}
 .duel .dbar{display:flex;align-items:flex-start;gap:12px;margin-top:16px}
-.duel .dbar button{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px}
-.duel .chap{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:16px}
+.duel .dbar button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px}
+.duel .chap{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:20px}
 .duel .chap div{position:relative;height:4px;border-radius:4px;background:var(--line)}
 .duel .chap i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:var(--grad)}
-.duel .chap label{position:absolute;top:12px;left:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
-.duel .chap .now label{color:var(--ink)}
+.duel .chap span{position:absolute;top:12px;left:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.duel .chap .now span{color:var(--ink)}
 .duel .dbar{padding-bottom:22px}
 .still .duel .dph{transform:none;transition:none}
+.still .duel .dhl{transition:none}
+.case:nth-child(even) .duel{order:2}
+@media(max-width:860px){.case:nth-child(even) .duel{order:0}}
 
 /* reel */
 .reel{margin-top:clamp(24px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,2.5vw,28px)}
@@ -550,23 +553,23 @@ h2{font-size:clamp(44px,5.2vw,74px);margin:0}
   <div class="wrap">
     <header class="sh rv"><h2>Selected<br><span class="gt">work</span></h2><p class="lede">Problem, approach, outcome. The way I'd present it to a board.</p></header>
     <article class="case">
-      <div class="duel rv" id="duel" aria-label="Before and after: the Unibet Denmark app on the Kambi front end, and the new native app">
+      <div class="duel rv" id="duel" role="group" aria-label="Before and after: the Unibet Denmark app on the Kambi front end, and the new native app">
         <div class="dphones">
           <div class="side old">
             <div class="tag"><span>Before</span><small>Unibet Denmark · Kambi</small></div>
-            <div class="dph"><video src="bb_old.mp4" poster="bb_old.jpg" muted playsinline preload="metadata"></video><div class="dhl"></div></div>
+            <div class="dph"><video src="bb_old.mp4" poster="bb_old.jpg" aria-label="Before: the Unibet Denmark app, home screen bet builders then a match page of market lists" muted playsinline preload="metadata"></video><div class="dhl"></div></div>
             <div class="cap" aria-live="off"></div>
           </div>
           <div class="vs" aria-hidden="true">VS</div>
           <div class="side new">
             <div class="tag"><span>After</span><small>The new native app</small></div>
-            <div class="dph"><video src="bb_new.mp4" poster="bb_new.jpg" muted playsinline preload="metadata"></video><div class="dhl"></div></div>
+            <div class="dph"><video src="bb_new.mp4" poster="bb_new.jpg" aria-label="After: the new native app, Popular Bet Builders on the home screen then ready-made combos at the top of the match page" muted playsinline preload="metadata"></video><div class="dhl"></div></div>
             <div class="cap" aria-live="off"></div>
           </div>
         </div>
         <div class="dbar">
           <button id="duelpp" type="button" aria-label="Play">&#9654;</button>
-          <div class="chap"><div><i></i><label>Home screen</label></div><div><i></i><label>Match page</label></div></div>
+          <div class="chap"><div><i></i><span>Home screen</span></div><div><i></i><span>Match page</span></div></div>
         </div>
       </div>
       <div class="rv">
@@ -982,7 +985,7 @@ mini.addEventListener('click', () => $('#slip').scrollIntoView({behavior: motion
   const SPLIT = 9;
   const sides = ['old', 'new'].map(k => { const el = duel.querySelector('.' + k); return {k, v: el.querySelector('video'), dhl: el.querySelector('.dhl'), cap: el.querySelector('.cap'), cur: -1}; });
   const lead = sides[1].v, fills = duel.querySelectorAll('.chap i'), chaps = duel.querySelectorAll('.chap div'), btn = $('#duelpp');
-  let playing = false, seen = false;
+  let playing = false, seen = false, held = false, req = 0;
   const beat = (s, t) => {
     const n = BEATS[s.k].findIndex(b => t < b.e);
     if (n === s.cur) return;
@@ -998,14 +1001,18 @@ mini.addEventListener('click', () => $('#slip').scrollIntoView({behavior: motion
     chaps.forEach((c, i) => c.classList.toggle('now', i === (t < SPLIT ? 0 : 1)));
   };
   const loop = () => { paint(); if (playing) requestAnimationFrame(loop); };
-  const play = () => { sides.forEach(s => s.v.play().catch(() => {})); playing = true; btn.innerHTML = '&#10074;&#10074;'; btn.setAttribute('aria-label', 'Pause'); requestAnimationFrame(loop); };
-  const pause = () => { sides.forEach(s => s.v.pause()); playing = false; btn.innerHTML = '&#9654;'; btn.setAttribute('aria-label', 'Play'); paint(); };
-  lead.addEventListener('ended', () => { sides.forEach(s => { s.v.currentTime = 0; }); if (playing) play(); });
+  const play = () => {
+    if (playing) return;
+    const id = ++req;
+    Promise.all(sides.map(s => s.v.play())).then(() => { if (id !== req || playing) return; playing = true; btn.innerHTML = '&#10074;&#10074;'; btn.setAttribute('aria-label', 'Pause'); requestAnimationFrame(loop); }).catch(() => { if (id === req) { sides.forEach(s => s.v.pause()); paint(); } });
+  };
+  const pause = () => { req++; sides.forEach(s => s.v.pause()); playing = false; btn.innerHTML = '&#9654;'; btn.setAttribute('aria-label', 'Play'); paint(); };
+  lead.addEventListener('ended', () => { const was = playing; sides.forEach(s => { s.v.currentTime = 0; }); if (was) sides.forEach(s => s.v.play().catch(() => {})); });
   sides[0].v.addEventListener('ended', () => { if (playing && !lead.ended) sides[0].v.pause(); });
   sides.forEach(s => s.v.addEventListener('seeked', paint));
-  btn.addEventListener('click', () => playing ? pause() : play());
-  mBtn.addEventListener('click', () => { if (!motion) pause(); else if (seen) play(); });
-  new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen && motion) play(); else if (!seen) pause(); }, {threshold: .35}).observe(duel);
+  btn.addEventListener('click', () => { if (playing) { held = true; pause(); } else { held = false; play(); } });
+  mBtn.addEventListener('click', () => { if (!motion) pause(); else if (seen && !held) play(); });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen && motion && !held) play(); else if (!seen) pause(); }, {threshold: .35}).observe(duel);
   paint();
 }
 

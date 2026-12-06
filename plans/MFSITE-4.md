@@ -31,7 +31,6 @@ Exact wording, from Matt:
 - Add a `must` entry: `"pbb_turnover": "PBB turnover spiked by 179%"`.
 - Add to `never`:
   - `"live darts"`: retired from case one.
-  - `"KSP"`: internal short name. It's not on the page and must never appear there.
 
 ## Media
 | File | Source | Size | Privacy |

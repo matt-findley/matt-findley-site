@@ -25,8 +25,17 @@ test("case one holds the comparison, with both clips loading", async () => {
   const page = await open();
   const srcs = await page.$$eval(".case:first-of-type .duel video", (vs) => vs.map((v) => v.getAttribute("src")));
   assert.deepEqual(srcs, ["bb_old.mp4", "bb_new.mp4"]);
-  await page.locator("#duel").scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => [...document.querySelectorAll("#duel video")].every((v) => v.readyState >= 1), null, { timeout: 10000 });
+  for (const src of srcs) {
+    const res = await page.request.get(URL_ + src);
+    assert.equal(res.status(), 200, `${src} did not load`);
+    assert.ok((await res.body()).length > 100000, `${src} looks empty`);
+  }
+  // Playwright's own Chromium can't decode H.264; only wait for metadata where the browser can.
+  const h264 = await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"'));
+  if (h264) {
+    await page.locator("#duel").scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll("#duel video")].every((v) => v.readyState >= 1), null, { timeout: 10000 });
+  }
   await page.close();
 });
 
@@ -43,7 +52,9 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
     await page.locator("#duel").scrollIntoViewIfNeeded();
     const box = await page.locator("#duel").boundingBox();
     assert.ok(box.x >= 0 && box.x + box.width <= w, `comparison spans ${box.x}–${box.x + box.width}px at ${w}px`);
-    const ratios = await page.$$eval("#duel .ph", (ps) => ps.map((p) => p.clientWidth / p.clientHeight));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= w, "page scrolls sideways");
+    const ratios = await page.$$eval("#duel .dph", (ps) => ps.map((p) => p.clientWidth / p.clientHeight));
+    assert.equal(ratios.length, 2);
     for (const r of ratios) assert.ok(Math.abs(r / (432 / 938) - 1) < 0.01, `phone ratio ${r.toFixed(4)}`);
     await page.close();
   });

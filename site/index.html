@@ -593,13 +593,13 @@ h2{font-size:clamp(44px,5.2vw,74px);margin:0}
       <div class="hh"><b>Under the hood</b><span class="pill">Private repo · walkthrough on request</span></div>
       <div class="hg">
         <div class="ghs">
-          <div><b id="ghc" data-to="175">175</b><span id="ghcd">commits in 40 days</span></div>
-          <div><b id="ghp" data-to="54">54</b><span id="ghpd">pull requests merged</span></div>
-          <div><b id="ght" data-to="17">17</b><span>tickets shipped</span></div>
+          <div><b id="ghc">175</b><span id="ghcd">commits in 40 days</span></div>
+          <div><b id="ghp">54</b><span id="ghpd">pull requests merged</span></div>
+          <div><b id="ght">17</b><span>tickets shipped</span></div>
           <div><b data-to="5">5</b><span>weeks from first commit to live</span></div>
         </div>
         <div>
-          <div class="heat" id="heat"></div>
+          <div class="heat" id="heat" role="img" aria-label="Commits per day over the last six weeks"></div>
           <div class="hcap"><span id="ghb">Commits per day · busiest: 24 on 2 Dec</span></div>
           <div class="lang" id="lang"></div>
           <div class="lk" id="lk"></div>
@@ -806,7 +806,7 @@ $('#tl').insertAdjacentHTML('beforeend', runs.map(r => `<div class="run rv"><div
 {
   const LC = {TypeScript: '#3178c6', JavaScript: '#f1e05a', CSS: '#a86cdb', Shell: '#89e051', HTML: '#e34c26', PLpgSQL: '#336790'};
   const fmtDay = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-AU', {day: 'numeric', month: 'short', timeZone: 'UTC'});
-  const sydToday = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Australia/Sydney'}).format(new Date());
+  const sydToday = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-AU', {timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date()).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}`; };
   const paintHeat = (daily, today) => {
     const keys = Object.keys(daily).sort(), first = keys[0] || today;
     const end = new Date(today + 'T00:00:00Z'), dow = (end.getUTCDay() + 6) % 7;
@@ -829,7 +829,7 @@ $('#tl').insertAdjacentHTML('beforeend', runs.map(r => `<div class="run rv"><div
     $('#lk').innerHTML = L.map(([n, p]) => `<span><i style="background:${LC[n] || '#8b7f8c'}"></i>${esc(n)} ${+p}%</span>`).join('');
   };
   const setNum = (el, to) => {
-    const from = +el.textContent || 0; el.dataset.to = to;
+    const from = +el.textContent || 0;
     if (!motion || from === to) { el.textContent = to; return; }
     const t0 = performance.now();
     const step = t => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(from + (to - from) * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step); };

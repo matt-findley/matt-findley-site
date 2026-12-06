@@ -73,7 +73,7 @@ Existing tests are unchanged. The existing page check already ignores "Failed to
      - Pull requests: Read
      - Metadata: Read (this one is automatic)
    - Expiry: up to a year. Note the date somewhere: the panel falls back quietly once the token expires.
-2. In Vercel → matt-findley-site → Settings → Environment Variables, add `GITHUB_TOKEN` for Production and Preview.
+2. In Vercel → matt-findley-site → Settings → Environment Variables, add `GITHUB_TOKEN` for **Production only** (every preview of this public repo would otherwise run with it). To try it on a preview first, add it to Preview briefly, then remove it.
 3. Redeploy, or wait for the next deploy.
 
 ## Not doing

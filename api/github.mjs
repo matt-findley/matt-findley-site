@@ -4,11 +4,18 @@
 
 const REPO = "matt-findley/lcfc-match-centre";
 const TZ = "Australia/Sydney";
-const MAX_PAGES = 20;
+const MAX_PAGES = 30; // 3,000 items; past that the figures would be wrong, so we fail instead
+const TIMEOUT_MS = 8000;
+const HOUR = 3600e3;
+let memo = null; // warm-instance cache: GitHub is called at most once an hour per instance
 
 export const ALLOWED_KEYS = ["asOf", "commits", "days", "prs", "merged", "tickets", "daily", "busiest", "langs"];
 
-const sydDay = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+const DAY = new Intl.DateTimeFormat("en-AU", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+const sydDay = (iso) => {
+  const p = Object.fromEntries(DAY.formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
+};
 
 // Pure: GitHub responses in, the panel's figures out. Exported for tests.
 export function summarise({ commits, pulls, languages, now = new Date() }) {
@@ -52,8 +59,11 @@ export function summarise({ commits, pulls, languages, now = new Date() }) {
 async function getAll(path, token) {
   const out = [];
   let url = `https://api.github.com/repos/${REPO}/${path}${path.includes("?") ? "&" : "?"}per_page=100`;
-  for (let i = 0; url && i < MAX_PAGES; i++) {
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "matt-findley.com" } });
+  const base = `https://api.github.com/repos/${REPO}/`;
+  for (let i = 0; url; i++) {
+    if (i >= MAX_PAGES) throw new Error("too many pages");
+    if (!url.startsWith(base)) throw new Error("unexpected next link");
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "matt-findley.com" }, signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!res.ok) throw new Error(`github ${res.status}`);
     const page = await res.json();
     if (Array.isArray(page)) out.push(...page); else return page;
@@ -68,13 +78,20 @@ const json = (body, status, cache) => new Response(JSON.stringify(body), {
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": cache },
 });
 
-export async function GET() {
+export async function GET(request) {
+  // One cache entry only: any query string is redirected to the bare path, so it can't be used to skip the cache.
+  const url = new URL(request.url);
+  if (url.search) return new Response(null, { status: 308, headers: { Location: "/api/github", "Cache-Control": "public, s-maxage=86400" } });
   const token = process.env.GITHUB_TOKEN;
   if (!token) return json({ error: "unavailable" }, 503, "no-store");
+  const cache = "public, s-maxage=3600, stale-while-revalidate=86400";
+  if (memo && Date.now() - memo.at < HOUR) return json(memo.body, 200, cache);
   try {
     const [commits, pulls, languages] = await Promise.all([getAll("commits", token), getAll("pulls?state=all", token), getAll("languages", token)]);
-    return json(summarise({ commits, pulls, languages }), 200, "public, s-maxage=3600, stale-while-revalidate=86400");
+    memo = { at: Date.now(), body: summarise({ commits, pulls, languages }) };
+    return json(memo.body, 200, cache);
   } catch {
+    if (memo) return json(memo.body, 200, "public, s-maxage=300");
     return json({ error: "unavailable" }, 503, "s-maxage=300");
   }
 }

@@ -29,12 +29,13 @@ async function open(api) {
   await page.route("**/api/github", api);
   await page.goto(URL_, { waitUntil: "load" });
   await page.locator("#heat").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(300);
   return { page, errors, calls };
 }
 
 test("live: the panel shows the figures from /api/github", async () => {
   const { page, errors, calls } = await open((r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(LIVE) }));
+  await page.waitForFunction(() => /^Live from GitHub/.test(document.querySelector("#ghn").textContent), null, { timeout: 5000 });
   assert.equal(await page.textContent("#ghc"), "321");
   assert.equal(await page.textContent("#ghcd"), "commits in 54 days");
   assert.equal(await page.textContent("#ghp"), "88");
@@ -42,6 +43,11 @@ test("live: the panel shows the figures from /api/github", async () => {
   assert.match(await page.textContent("#ghb"), /busiest: 31 on 19 Dec/);
   assert.match(await page.textContent("#ghn"), /^Live from GitHub · updated/);
   assert.match(await page.textContent("#lk"), /TypeScript 70%/);
+  const cells = await page.$$eval("#heat i", (is) => is.map((i) => [i.title, i.className]));
+  assert.equal(cells.length, 42, "six weeks of days");
+  const busy = cells.find(([t]) => t.startsWith("2026-12-19:"));
+  if (busy) assert.deepEqual(busy, ["2026-12-19: 31 commits", "l4"]);
+  assert.ok(cells.filter(([, c]) => c === "x").length >= 1, "days before the first commit are hidden");
   assert.deepEqual(errors, []);
   assert.deepEqual(calls, [], "the browser must not call GitHub");
   await page.close();
@@ -49,6 +55,7 @@ test("live: the panel shows the figures from /api/github", async () => {
 
 test("fallback: a failing /api/github leaves the built-in figures, no errors", async () => {
   const { page, errors } = await open((r) => r.fulfill({ status: 503, contentType: "application/json", body: '{"error":"unavailable"}' }));
+  await page.waitForTimeout(500);
   assert.equal(await page.textContent("#ghc"), "175");
   assert.equal(await page.textContent("#ghn"), "Figures from the repository on 6 December 2026.");
   assert.deepEqual(errors, []);

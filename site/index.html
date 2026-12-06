@@ -233,9 +233,6 @@ nav a.agw-tab sup{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;b
 @media(max-width:600px){.agw-full{display:none}.agw-short{display:inline}nav .wrap{gap:10px}nav a.agw-tab{padding:7px 11px 7px 10px;font-size:13px}nav a.agw-tab sup{display:none}}
 .agw-kick{font:700 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--hot);margin-bottom:14px}
 #agentic h2{margin-bottom:0}
-.agw-strike{position:relative;color:var(--soft)}
-.agw-strike::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:.09em;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1) .3s}
-.in .agw-strike::after,.still .agw-strike::after{transform:scaleX(1)}
 .agw-lede{max-width:62ch;font-size:clamp(17px,1.6vw,19px);color:var(--soft);margin:22px 0 0}
 .agw-lede b{color:var(--ink)}
 .agw-shift{margin-top:clamp(32px,5vw,52px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -772,7 +769,7 @@ h2{font-size:clamp(44px,5.2vw,74px);margin:0}
   <div class="wrap">
     <a class="agw-back" href="#top">← Back to the main site</a>
     <div class="agw-kick rv">What I'd bring to your leadership team</div>
-    <h2 class="rv">Forget the <span class="agw-strike">title</span>.<br><span class="gt">Here's what changes.</span></h2>
+    <h2 class="rv"><span class="gt">Here's what changes.</span></h2>
     <p class="agw-lede rv">I've spent twenty-plus years building sportsbooks, from the trading desk to running the product team. I've built my own delivery loop where <b>AI agents do the legwork and people make the calls</b>, run it end to end on my own products, and I'm now bringing agentic workflows into my day job. That's the value I'd bring: the speed of agentic tools, aimed by someone who knows margin, risk and regulation from the inside.</p>
     <div class="agw-shift rv" id="agwshift">
       <button class="agw-sw" type="button" aria-pressed="false"><span class="agw-q">Ideas<i>Today</i></span><span class="agw-h">From slide to working prototype</span><span class="agw-tx"><span class="agw-b">A promising idea waits a quarter for a business case and a slot on the roadmap.</span><span class="agw-a" aria-hidden="true">Agents build a working prototype in days. The leadership team decides on something they can tap, not a slide.</span></span></button>

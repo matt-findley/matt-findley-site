@@ -1,0 +1,89 @@
+// MFSITE-10: the Agentic workflow section and its nav tab.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { serve } from "../scripts/serve.mjs";
+
+let server, browser;
+const PORT = 4178, URL_ = `http://127.0.0.1:${PORT}/`;
+before(async () => {
+  server = await serve(PORT);
+  browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+});
+after(async () => { await browser?.close(); server?.close(); });
+
+async function open(w, h, opts = {}) {
+  const page = await browser.newPage({ viewport: { width: w, height: h }, ...opts });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await page.goto(URL_, { waitUntil: "load" });
+  return { page, errors };
+}
+
+for (const [w, h] of [[390, 844], [1440, 900]]) {
+  test(`${w}px: the Agentic tab is visible and leads to the section`, async () => {
+    const { page, errors } = await open(w, h);
+    const tab = page.locator("nav a.agw-tab");
+    assert.ok(await tab.isVisible(), "tab hidden");
+    assert.match(await tab.innerText(), w <= 600 ? /Agentic/ : /Agentic workflow/);
+    await tab.click();
+    await page.waitForFunction(() => { const r = document.querySelector("#agentic").getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }, null, { timeout: 5000 });
+    assert.deepEqual(errors, []);
+    await page.close();
+  });
+}
+
+test("the section sits between Selected work and How I lead", async () => {
+  const { page } = await open(1440, 900);
+  const order = await page.$$eval("section[id]", (ss) => ss.map((s) => s.id));
+  const i = order.indexOf("agentic");
+  assert.ok(i > 0, "no #agentic");
+  assert.equal(order[i - 1], "work");
+  assert.equal(order[i + 1], "lead");
+  await page.close();
+});
+
+test("tapping a card flips it to With me", async () => {
+  const { page } = await open(1440, 900, { reducedMotion: "reduce" });
+  const card = page.locator(".agw-sw").first();
+  await card.scrollIntoViewIfNeeded();
+  assert.equal(await card.getAttribute("aria-pressed"), "false");
+  await card.click();
+  assert.equal(await card.getAttribute("aria-pressed"), "true");
+  assert.match(await card.locator(".agw-q i").innerText(), /with me/i);
+  await page.close();
+});
+
+test("the right diagram shows at each width, with an accessible name", async () => {
+  for (const [w, wide, tall] of [[1440, true, false], [390, false, true]]) {
+    const { page } = await open(w, 900);
+    assert.equal(await page.locator(".agw-wide").isVisible(), wide, `${w}px wide`);
+    assert.equal(await page.locator(".agw-tall").isVisible(), tall, `${w}px tall`);
+    assert.match(await page.getAttribute("#agwflow", "aria-label"), /Define.*Build.*Verify.*Ship/s);
+    assert.equal(await page.getAttribute("#agwflow", "role"), "img");
+    await page.close();
+  }
+});
+
+test("motion off: diagram paused, cards don't flip on their own", async () => {
+  const { page } = await open(1440, 900, { reducedMotion: "reduce" });
+  await page.locator("#agwshift").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(3800);
+  const pressed = await page.$$eval(".agw-sw", (bs) => bs.map((b) => b.getAttribute("aria-pressed")));
+  assert.deepEqual(pressed, ["false", "false", "false", "false"]);
+  await page.locator("#agwflow").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const paused = await page.$$eval(".agw-svg", (vs) => vs.map((v) => v.animationsPaused()));
+  assert.deepEqual(paused, [true, true]);
+  await page.close();
+});
+
+for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
+  test(`${w}px: no sideways scroll`, async () => {
+    const { page } = await open(w, h);
+    await page.locator("#agentic").scrollIntoViewIfNeeded();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "page scrolls sideways");
+    await page.close();
+  });
+}

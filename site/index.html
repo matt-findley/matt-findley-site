@@ -182,6 +182,39 @@ nav a.l:hover{color:var(--ink)}
 .pso div.o{border-left-color:var(--g2)}
 .pso b{display:block;font-size:13.5px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 
+/* case one: before/after bet builder comparison */
+.duel{position:relative;border:1px solid var(--line);border-radius:24px;background:radial-gradient(120% 80% at 80% 0%,#ff2d6f22,transparent 60%),radial-gradient(100% 70% at 0% 100%,#ff9a1f1a,transparent 60%),var(--card);padding:clamp(14px,2.4vw,28px);box-shadow:0 40px 80px -40px #000c;min-width:0}
+.duel .dphones{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:clamp(8px,1.6vw,20px)}
+.duel .side{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.duel .tag{font:900 clamp(14px,1.6vw,18px)/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.08em;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.duel .tag small{font:600 11px/1.2 Inter,sans-serif;letter-spacing:.04em;text-transform:none;color:var(--soft)}
+.duel .old .tag span{color:var(--soft)}
+.duel .new .tag span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.duel .dph{position:relative;width:100%;max-width:280px;aspect-ratio:432/938;border-radius:clamp(18px,3vw,34px);overflow:hidden;background:#000;box-shadow:0 0 0 clamp(3px,.5vw,6px) #0b070c,0 0 0 calc(clamp(3px,.5vw,6px) + 1px) var(--line),0 24px 50px -24px #000c;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s}
+.duel .old .dph{transform:scale(.94) rotate(-1.5deg);filter:saturate(.75)}
+.duel .new .dph{transform:rotate(1.5deg)}
+.duel .new .dph::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 2px #ff2d6f55,0 0 40px #ff2d6f44}
+.duel video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.duel .dhl{position:absolute;left:3%;right:3%;border-radius:10px;border:2px solid var(--g1);box-shadow:0 0 0 999px #0006,0 0 24px #ff9a1f99;opacity:0;transition:top .5s,height .5s,opacity .4s;pointer-events:none}
+.duel .old .dhl{border-color:#cfc3d0;box-shadow:0 0 0 999px #0005}
+.duel .dhl.on{opacity:1}
+.moving .duel .new .dhl.on{animation:duelpulse 1.6s ease-in-out infinite}
+@keyframes duelpulse{50%{box-shadow:0 0 0 999px #0006,0 0 40px #ff2d6fcc}}
+.duel .cap{min-height:3.2em;max-width:280px;text-align:center;font-size:clamp(12px,1.3vw,14px);font-weight:600;line-height:1.35}
+.moving .duel .cap span{display:inline-block;animation:duelin .5s cubic-bezier(.2,.8,.2,1)}
+.duel .old .cap{color:var(--soft)}
+@keyframes duelin{from{opacity:0;transform:translateY(8px)}}
+.duel .vs{align-self:center;margin-top:30px;width:clamp(34px,4.4vw,52px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font:900 clamp(14px,1.8vw,20px)/1 "Big Shoulders Display",sans-serif;box-shadow:0 10px 30px -8px #ff2d6f99}
+.duel .dbar{display:flex;align-items:flex-start;gap:12px;margin-top:16px}
+.duel .dbar button{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px}
+.duel .chap{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:16px}
+.duel .chap div{position:relative;height:4px;border-radius:4px;background:var(--line)}
+.duel .chap i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:var(--grad)}
+.duel .chap label{position:absolute;top:12px;left:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.duel .chap .now label{color:var(--ink)}
+.duel .dbar{padding-bottom:22px}
+.still .duel .dph{transform:none;transition:none}
+
 /* reel */
 .reel{margin-top:clamp(24px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,2.5vw,28px)}
 .reel .rh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
@@ -517,14 +550,32 @@ h2{font-size:clamp(44px,5.2vw,74px);margin:0}
   <div class="wrap">
     <header class="sh rv"><h2>Selected<br><span class="gt">work</span></h2><p class="lede">Problem, approach, outcome. The way I'd present it to a board.</p></header>
     <article class="case">
-      <div class="vid tilt rv"><video src="promo.mp4" poster="promo.jpg" controls muted loop playsinline preload="metadata" data-auto></video></div>
+      <div class="duel rv" id="duel" aria-label="Before and after: the Unibet Denmark app on the Kambi front end, and the new native app">
+        <div class="dphones">
+          <div class="side old">
+            <div class="tag"><span>Before</span><small>Unibet Denmark · Kambi</small></div>
+            <div class="dph"><video src="bb_old.mp4" poster="bb_old.jpg" muted playsinline preload="metadata"></video><div class="dhl"></div></div>
+            <div class="cap" aria-live="off"></div>
+          </div>
+          <div class="vs" aria-hidden="true">VS</div>
+          <div class="side new">
+            <div class="tag"><span>After</span><small>The new native app</small></div>
+            <div class="dph"><video src="bb_new.mp4" poster="bb_new.jpg" muted playsinline preload="metadata"></video><div class="dhl"></div></div>
+            <div class="cap" aria-live="off"></div>
+          </div>
+        </div>
+        <div class="dbar">
+          <button id="duelpp" type="button" aria-label="Play">&#9654;</button>
+          <div class="chap"><div><i></i><label>Home screen</label></div><div><i></i><label>Match page</label></div></div>
+        </div>
+      </div>
       <div class="rv">
         <div class="no">Case one · Consumer product</div>
         <h3>A sportsbook app, rebuilt</h3>
         <div class="pso">
           <div><b>Problem</b>The existing app ran on a third-party (Kambi) sportsbook front end. We wanted to own the experience and the roadmap.</div>
-          <div><b>Approach</b>My team built a new app for Unibet. Popular Bet Builders put ready-made combos on the home screen and match page, boosts and quick stakes sit in the slip, and live darts brings the stream and markets onto one screen.</div>
-          <div class="o"><b>Outcome</b>A native in-house app my team owns end to end, shipping features like Popular Bet Builders and live darts streaming.</div>
+          <div><b>Approach</b>My team built a new native app for Unibet (Kindred Sportsbook). Popular Bet Builders put ready-made combos on the home screen and enhanced to the match page. PBB turnover spiked by 179%.</div>
+          <div class="o"><b>Outcome</b>A native in-house app my team owns end to end, giving us the flexibility to ship features like Popular Bet Builder quickly and efficiently.</div>
         </div>
       </div>
     </article>
@@ -920,6 +971,43 @@ new IntersectionObserver(es => { inB = es[0].isIntersecting; upd(); }).observe($
 new IntersectionObserver(es => { slipVis = es[0].isIntersecting; upd(); }, {threshold: .25}).observe($('#slip'));
 $('#legs').addEventListener('click', upd); $('#packs').addEventListener('click', upd);
 mini.addEventListener('click', () => $('#slip').scrollIntoView({behavior: motion ? 'smooth' : 'auto', block: 'center'}));
+
+/* case one: before/after comparison. Both clips run in step; motion off means nothing plays on its own */
+{
+  const duel = $('#duel');
+  const BEATS = {
+    old: [{e: 3.6, c: 'Bet builders on the home page', dhl: [72, 22]}, {e: 99, c: 'Match page opens on long market lists'}],
+    new: [{e: 9, c: 'Popular Bet Builders, front and centre on the home screen', dhl: [58.5, 26]}, {e: 99, c: 'Ready-made combos at the top of the match page', dhl: [35.5, 23]}]
+  };
+  const SPLIT = 9;
+  const sides = ['old', 'new'].map(k => { const el = duel.querySelector('.' + k); return {k, v: el.querySelector('video'), dhl: el.querySelector('.dhl'), cap: el.querySelector('.cap'), cur: -1}; });
+  const lead = sides[1].v, fills = duel.querySelectorAll('.chap i'), chaps = duel.querySelectorAll('.chap div'), btn = $('#duelpp');
+  let playing = false, seen = false;
+  const beat = (s, t) => {
+    const n = BEATS[s.k].findIndex(b => t < b.e);
+    if (n === s.cur) return;
+    s.cur = n; const b = BEATS[s.k][n];
+    s.cap.innerHTML = '<span>' + b.c + '</span>';
+    if (b.dhl) { s.dhl.style.top = b.dhl[0] + '%'; s.dhl.style.height = b.dhl[1] + '%'; s.dhl.classList.add('on'); } else s.dhl.classList.remove('on');
+  };
+  const paint = () => {
+    const t = lead.currentTime || 0, d = lead.duration || 18;
+    sides.forEach(s => beat(s, s.v.currentTime || 0));
+    fills[0].style.width = Math.min(t / SPLIT, 1) * 100 + '%';
+    fills[1].style.width = Math.max(0, Math.min(1, (t - SPLIT) / (d - SPLIT))) * 100 + '%';
+    chaps.forEach((c, i) => c.classList.toggle('now', i === (t < SPLIT ? 0 : 1)));
+  };
+  const loop = () => { paint(); if (playing) requestAnimationFrame(loop); };
+  const play = () => { sides.forEach(s => s.v.play().catch(() => {})); playing = true; btn.innerHTML = '&#10074;&#10074;'; btn.setAttribute('aria-label', 'Pause'); requestAnimationFrame(loop); };
+  const pause = () => { sides.forEach(s => s.v.pause()); playing = false; btn.innerHTML = '&#9654;'; btn.setAttribute('aria-label', 'Play'); paint(); };
+  lead.addEventListener('ended', () => { sides.forEach(s => { s.v.currentTime = 0; }); if (playing) play(); });
+  sides[0].v.addEventListener('ended', () => { if (playing && !lead.ended) sides[0].v.pause(); });
+  sides.forEach(s => s.v.addEventListener('seeked', paint));
+  btn.addEventListener('click', () => playing ? pause() : play());
+  mBtn.addEventListener('click', () => { if (!motion) pause(); else if (seen) play(); });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen && motion) play(); else if (!seen) pause(); }, {threshold: .35}).observe(duel);
+  paint();
+}
 
 /* scroll */
 const io = new IntersectionObserver(es => es.forEach(e => {

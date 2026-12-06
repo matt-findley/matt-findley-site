@@ -22,10 +22,10 @@ Matt is the product owner and designer, and the only person who merges. Agents b
 ## Rules
 
 - Never merge, never push to `main`, never deploy, never run `vercel`. Hooks in `.claude/hooks` block these.
-- Every career number on the page must match `content/facts.json`. To change a number, change it there first, in the same PR, and only when the Jira issue says so. Retired figures go in its `never` list so they can't come back.
+- Every career number on the page must match `content/facts.json`. The Under the hood repo figures are not career numbers: they come live from `api/github`, with dated built-in fallbacks. To change a number, change it there first, in the same PR, and only when the Jira issue says so. Retired figures go in its `never` list so they can't come back.
 - Privacy: no phone number, home address, family details, account balances or internal employer systems (dashboards, project code names, Jira keys from work) anywhere in the repo, the page or its media. Blur balances in every recording.
 - Media: H.264 MP4 under 8 MB, JPEG under 400 KB, phone screens in true proportions with no cropped edges. Every file in `site/` must be used by the page.
-- No third-party scripts, trackers or analytics. The only outside requests are Google Fonts.
+- No third-party scripts, trackers or analytics. The only outside requests from the page are Google Fonts. The one server-side exception is `api/github`: it may read commit, pull request and language data of `matt-findley/lcfc-match-centre` with a read-only token held only in Vercel Production, and it returns counts only, never titles, names, emails or the token.
 - The page works at 390, 768 and 1440 px wide with no sideways scroll, in light and dark, with motion on and off.
 - Never edit, weaken or delete an existing test to make a change pass. Add a new test; if an existing test is wrong, say so in the PR. Matt signs off by adding the `test-edit-approved` label; CI's `test-guard` check fails without it. Agents never add or remove that label.
 - Small PRs: aim for under 400 changed lines in `site/index.html`, not counting `plans/`.

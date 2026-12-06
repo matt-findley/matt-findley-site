@@ -11,7 +11,8 @@
     "tabcorp_team": "16-person team",
     "tabcorp_turnover": "$750m",
     "feeds": "seven new data and pricing feeds",
-    "commits": "149"
+    "commits": "149",
+    "pbb_turnover": "PBB turnover spiked by 179%"
   },
   "never": [
     "1.1%",
@@ -20,6 +21,7 @@
     "50+ people",
     "Tournament mode",
     "Muppardo",
-    "Sportsbook Engineering"
+    "Sportsbook Engineering",
+    "live darts"
   ]
 }

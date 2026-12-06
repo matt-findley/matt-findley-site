@@ -593,19 +593,19 @@ h2{font-size:clamp(44px,5.2vw,74px);margin:0}
       <div class="hh"><b>Under the hood</b><span class="pill">Private repo · walkthrough on request</span></div>
       <div class="hg">
         <div class="ghs">
-          <div><b data-to="149">149</b><span>commits in 36 days</span></div>
-          <div><b data-to="48">48</b><span>pull requests, 45 merged</span></div>
-          <div><b data-to="14">14</b><span>tickets shipped</span></div>
+          <div><b id="ghc" data-to="175">175</b><span id="ghcd">commits in 40 days</span></div>
+          <div><b id="ghp" data-to="54">54</b><span id="ghpd">pull requests merged</span></div>
+          <div><b id="ght" data-to="17">17</b><span>tickets shipped</span></div>
           <div><b data-to="5">5</b><span>weeks from first commit to live</span></div>
         </div>
         <div>
           <div class="heat" id="heat"></div>
-          <div class="hcap"><span>Commits per day · busiest: 25 on 2 Dec</span></div>
+          <div class="hcap"><span id="ghb">Commits per day · busiest: 24 on 2 Dec</span></div>
           <div class="lang" id="lang"></div>
           <div class="lk" id="lk"></div>
         </div>
       </div>
-      <div class="ghn">Figures from the repository on 3 December 2026.</div>
+      <div class="ghn" id="ghn">Figures from the repository on 6 December 2026.</div>
     </div>
     <p class="note rv" style="margin-top:28px">Also: B. Applied Science (Sports Management &amp; Marketing), University of Canberra · Certified Scrum Product Owner · iOS development with Swift, RMIT.</p>
   </div>
@@ -802,26 +802,62 @@ const runs = [
 ];
 $('#tl').insertAdjacentHTML('beforeend', runs.map(r => `<div class="run rv"><div class="when">${r.y}</div><h3>${r.role}</h3><div class="org">${r.org}</div><ul>${r.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>`).join(''));
 
-/* github */
-const daily = {'2026-10-28':2,'2026-10-29':4,'2026-10-30':2,'2026-10-31':1,'2026-11-01':2,'2026-11-02':1,'2026-11-04':1,'2026-11-05':2,'2026-11-09':4,'2026-11-10':1,'2026-11-11':3,'2026-11-12':2,'2026-11-13':1,'2026-11-16':1,'2026-11-17':9,'2026-11-18':18,'2026-11-19':7,'2026-11-20':16,'2026-11-21':9,'2026-11-24':12,'2026-11-28':2,'2026-11-29':12,'2026-11-30':10,'2026-12-01':2,'2026-12-02':25};
+/* github: built-in figures from 6 Dec 2026, replaced by live ones from /api/github (MFSITE-8) */
 {
-  const start = new Date(Date.UTC(2026, 9, 26)), first = new Date(Date.UTC(2026, 9, 28)), last = new Date(Date.UTC(2026, 11, 2));
-  const days = ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'];
-  let h = '';
-  for (let r = 0; r < 7; r++) {
-    h += `<span class="dl">${days[r]}</span>`;
-    for (let c = 0; c < 6; c++) {
-      const d = new Date(start.getTime() + (c * 7 + r) * 864e5), k = d.toISOString().slice(0, 10), n = daily[k] || 0;
-      const out = d < first || d > last, lv = n === 0 ? 0 : n < 3 ? 1 : n < 8 ? 2 : n < 15 ? 3 : 4;
-      h += `<i class="${out ? 'x' : 'l' + lv}" title="${k}: ${n} commit${n === 1 ? '' : 's'}" style="transition-delay:${(c * 7 + r) * 18}ms"></i>`;
+  const LC = {TypeScript: '#3178c6', JavaScript: '#f1e05a', CSS: '#a86cdb', Shell: '#89e051', HTML: '#e34c26', PLpgSQL: '#336790'};
+  const fmtDay = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-AU', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+  const sydToday = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Australia/Sydney'}).format(new Date());
+  const paintHeat = (daily, today) => {
+    const keys = Object.keys(daily).sort(), first = keys[0] || today;
+    const end = new Date(today + 'T00:00:00Z'), dow = (end.getUTCDay() + 6) % 7;
+    const start = new Date(end.getTime() - (dow + 35) * 864e5);
+    const days = ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'];
+    let h = '';
+    for (let r = 0; r < 7; r++) {
+      h += `<span class="dl">${days[r]}</span>`;
+      for (let c = 0; c < 6; c++) {
+        const k = new Date(start.getTime() + (c * 7 + r) * 864e5).toISOString().slice(0, 10), n = +daily[k] || 0;
+        const out = k < first || k > today, lv = n === 0 ? 0 : n < 3 ? 1 : n < 8 ? 2 : n < 15 ? 3 : 4;
+        h += `<i class="${out ? 'x' : 'l' + lv}" title="${k}: ${n} commit${n === 1 ? '' : 's'}" style="transition-delay:${(c * 7 + r) * 18}ms"></i>`;
+      }
     }
-  }
-  $('#heat').innerHTML = h;
-  const L = [['TypeScript', 66, '#3178c6'], ['JavaScript', 27, '#f1e05a'], ['CSS', 6, '#a86cdb'], ['Shell', 1, '#89e051']];
-  $('#lang').innerHTML = L.map(([n, p, c]) => `<span style="width:${p}%;background:${c}" title="${n} ${p}%"></span>`).join('');
-  $('#lk').innerHTML = L.map(([n, p, c]) => `<span><i style="background:${c}"></i>${n} ${p}%</span>`).join('');
-  const P = [['LCFC-14', 'Paint our half of the match header in the club blue'], ['LCFC-13', 'Enforce sign-off on test edits in CI'], ['LCFC-1', 'Run typecheck, unit and browser tests on every pull request']];
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $('#heat').classList.add('in'); o.disconnect(); } }, {threshold: .3}).observe($('#heat'));
+    $('#heat').innerHTML = h;
+  };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  const paintLangs = L => {
+    $('#lang').innerHTML = L.map(([n, p]) => `<span style="width:${+p}%;background:${LC[n] || '#8b7f8c'}" title="${esc(n)} ${+p}%"></span>`).join('');
+    $('#lk').innerHTML = L.map(([n, p]) => `<span><i style="background:${LC[n] || '#8b7f8c'}"></i>${esc(n)} ${+p}%</span>`).join('');
+  };
+  const setNum = (el, to) => {
+    const from = +el.textContent || 0; el.dataset.to = to;
+    if (!motion || from === to) { el.textContent = to; return; }
+    const t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(from + (to - from) * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const built = {'2026-10-28':2,'2026-10-29':4,'2026-10-30':2,'2026-10-31':1,'2026-11-01':2,'2026-11-02':1,'2026-11-04':1,'2026-11-05':2,'2026-11-09':4,'2026-11-10':1,'2026-11-11':3,'2026-11-12':2,'2026-11-13':1,'2026-11-16':1,'2026-11-17':9,'2026-11-18':18,'2026-11-19':7,'2026-11-20':16,'2026-11-21':9,'2026-11-24':12,'2026-11-28':4,'2026-11-29':11,'2026-11-30':9,'2026-12-01':10,'2026-12-02':24,'2026-12-03':7,'2026-12-04':6,'2026-12-05':5,'2026-12-06':1};
+  paintHeat(built, '2026-12-06');
+  paintLangs([['TypeScript', 66], ['JavaScript', 27], ['CSS', 6], ['Shell', 1]]);
+  const int = v => Number.isInteger(v) && v >= 0;
+  const ok = g => g && int(g.commits) && int(g.days) && int(g.merged) && int(g.tickets) && g.daily && typeof g.daily === 'object' && Array.isArray(g.langs) && typeof g.asOf === 'string' && !isNaN(Date.parse(g.asOf));
+  const live = g => {
+    setNum($('#ghc'), g.commits); $('#ghcd').textContent = `commits in ${g.days} days`;
+    setNum($('#ghp'), g.merged); $('#ghpd').textContent = int(g.prs) && g.prs > g.merged ? `pull requests merged, of ${g.prs}` : 'pull requests merged';
+    setNum($('#ght'), g.tickets);
+    paintHeat(g.daily, sydToday());
+    if (g.busiest && /^\d{4}-\d\d-\d\d$/.test(g.busiest.date) && int(g.busiest.n)) $('#ghb').textContent = `Commits per day · busiest: ${g.busiest.n} on ${fmtDay(g.busiest.date)}`;
+    const L = g.langs.filter(l => Array.isArray(l) && typeof l[0] === 'string' && Number.isFinite(l[1]));
+    if (L.length) paintLangs(L);
+    $('#ghn').textContent = `Live from GitHub · updated ${new Date(g.asOf).toLocaleString('en-AU', {timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}`;
+    $('#heat').classList.add('in');
+  };
+  let asked = false;
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return;
+    $('#heat').classList.add('in');
+    if (!asked) { asked = true; fetch('/api/github', {headers: {Accept: 'application/json'}}).then(r => r.ok ? r.json() : null).then(g => { if (ok(g)) live(g); }).catch(() => {}); }
+    o.disconnect();
+  }, {threshold: .3}).observe($('#heat'));
 }
 
 /* bet builder v2 */

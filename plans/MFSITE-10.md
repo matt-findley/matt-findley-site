@@ -39,3 +39,10 @@ New file `tests/agentic.test.mjs` (Playwright):
 
 ## Not doing
 - Changing other sections, or adding numbers or media.
+
+## Change after review (Matt, 6 Dec 2026)
+Matt asked for the Agentic workflow to be a separate view, not part of the main flow.
+- The section now sits outside the main flow, hidden by default. Clicking the tab, or opening `matt-findley.com/#agentic` directly, shows it on its own: the hero and every other section are hidden, and the tab is marked as the current page.
+- A "← Back to the main site" link at the top goes to `#top`. Any other nav link also brings the main site back and scrolls to its section.
+- The band colours on How I lead, Side project and Build a bet go back to how they were, because the main flow is unchanged.
+- Tests: the "sits between Work and How I lead" check is replaced by a view check. It covers hidden by default, shown alone at `#agentic`, the back link, a direct link, and leaving via another nav link. The other checks now open the view first.

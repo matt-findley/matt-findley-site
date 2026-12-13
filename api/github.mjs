@@ -62,7 +62,8 @@ async function getAll(path, token) {
   const base = `https://api.github.com/repos/${REPO}/`;
   for (let i = 0; url; i++) {
     if (i >= MAX_PAGES) throw new Error("too many pages");
-    if (!url.startsWith(base)) throw new Error("unexpected next link");
+    // GitHub's next links may use the repo's numeric address (/repositories/<id>/), so accept that too; never any other host.
+    if (!url.startsWith(base) && !/^https:\/\/api\.github\.com\/repositories\/\d+\//.test(url)) throw new Error("unexpected next link");
     const res = await fetch(url, { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "matt-findley.com" }, signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!res.ok) throw new Error(`github ${res.status}`);
     const page = await res.json();

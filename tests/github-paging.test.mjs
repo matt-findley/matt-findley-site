@@ -42,3 +42,24 @@ test("a /repositories/<id>/ path on another host is still refused", async () => 
   assert.equal(r.status, 503);
   assert.ok(!seen.some((u) => u.startsWith("https://evil.example")));
 });
+
+for (const bad of [
+  "https://api.github.com.evil.example/repositories/1/commits?page=2",
+  "https://api.github.com@evil.example/repositories/1/commits?page=2",
+  "https://evil.example/?u=https://api.github.com/repositories/1/",
+  "http://api.github.com/repositories/1/commits?page=2",
+  "https://api.github.com/user/repos?page=2",
+]) {
+  test(`refuses a crafted next link: ${bad}`, async () => {
+    const { GET } = await fresh();
+    const seen = [];
+    globalThis.fetch = async (url) => {
+      seen.push(url);
+      if (url.startsWith(`${B}commits`)) return page([], bad);
+      return page(url.includes("languages") ? {} : []);
+    };
+    const r = await GET(req());
+    assert.equal(r.status, 503);
+    assert.ok(seen.every((u) => u.startsWith("https://api.github.com/repos/")), `followed ${seen.join(", ")}`);
+  });
+}
